@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniXMLVisor - Dashboard</title>
+    <meta name="description" content="Visor, editor y gestor web de archivos XML con directorio de imágenes automático, relaciones entre documentos, filtros independientes y reordenación de columnas.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-box">XML</div>
+                <h1>MiniXMLVisor</h1>
+            </div>
+            <div class="nav-actions">
+                <a href="https://github.com/SergiioAlfaro" target="_blank" rel="noopener noreferrer" style="color: var(--black); font-size: 1.2rem; margin-right: 1rem;"><i class="fab fa-github"></i></a>
+                <a href="https://www.youtube.com/@Sergiio_66" target="_blank" rel="noopener noreferrer" style="color: #ff0000; font-size: 1.2rem; margin-right: 1rem;"><i class="fab fa-youtube"></i></a>
+                <button id="adminToggle" class="btn-toggle">Modo Visualización</button>
+                <a href="config.html" id="userProfileBtn" class="nav-avatar-btn" title="Perfil & Configuración">
+                    <div id="navAvatarContainer" class="nav-avatar-inner">
+                        <i class="fas fa-user" id="navAvatarIcon"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="dashboard-header">
+            <div>
+                <h2>Mis Documentos</h2>
+                <p>Gestiona tus archivos XML vinculando una carpeta local.</p>
+            </div>
+            <div class="header-buttons">
+                <button id="linkFolderBtn" class="btn-primary">
+                    <i class="fas fa-folder-open"></i> Vincular Carpeta Local
+                </button>
+                <button id="newFileBtn" class="btn-success">
+                    <i class="fas fa-file-medical"></i> Nuevo Archivo XML
+                </button>
+            </div>
+        </header>
+
+
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Buscar archivos...">
+        </div>
+
+        <div id="fileGrid" class="grid">
+            <!-- Archivos cargados dinámicamente -->
+        </div>
+
+        <div id="emptyState" class="empty-state hidden">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <p>No se encontraron archivos XML.</p>
+        </div>
+    </main>
+
+    <!-- Modal para Nuevo Archivo XML -->
+    <div id="newFileModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-file-medical"></i> Configurar Nuevo XML</h3>
+                <button id="closeModal" class="btn-icon"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="newFileForm" class="modal-body">
+                <div class="form-group">
+                    <label for="fileName">Nombre del archivo (.xml)</label>
+                    <input type="text" id="fileName" placeholder="ej: inventario.xml" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="rootName">Elemento Raíz (Root)</label>
+                        <input type="text" id="rootName" placeholder="ej: catalogo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="itemName">Elemento Item</label>
+                        <input type="text" id="itemName" placeholder="ej: producto" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Columnas (Campos)</label>
+                    <div id="columnsContainer" class="columns-list">
+                        <div class="column-input-row">
+                            <input type="text" class="column-name" placeholder="Nombre de la columna" required>
+                            <button type="button" class="btn-icon remove-col" disabled><i class="fas fa-minus"></i></button>
+                        </div>
+                    </div>
+                    <button type="button" id="addColumnBtn" class="btn-secondary btn-sm" style="margin-top: 0.5rem;">
+                        <i class="fas fa-plus"></i> Añadir Columna
+                    </button>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="cancelBtn" class="btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn-success">Crear Archivo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

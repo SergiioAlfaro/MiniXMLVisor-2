@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniXMLVisor - Visualización</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html" class="back-link" title="Volver al panel"><i class="fas fa-arrow-left"></i></a>
+                <div class="logo-box" style="background: var(--purple-600);">XML</div>
+                <h1 id="fileNameDisplay">Cargando...</h1>
+            </div>
+            <div class="nav-actions">
+                <a href="https://github.com/SergiioAlfaro" target="_blank" rel="noopener noreferrer" style="color: var(--black); font-size: 1.2rem; margin-right: 1rem;"><i class="fab fa-github"></i></a>
+                <a href="https://www.youtube.com/@Sergiio_66" target="_blank" rel="noopener noreferrer" style="color: #ff0000; font-size: 1.2rem; margin-right: 1rem;"><i class="fab fa-youtube"></i></a>
+                <button id="adminToggle" class="btn-toggle">Modo Visualización</button>
+                <a href="config.html" id="userProfileBtn" class="nav-avatar-btn" title="Perfil & Configuración">
+                    <div id="navAvatarContainer" class="nav-avatar-inner">
+                        <i class="fas fa-user" id="navAvatarIcon"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="table-header">
+            <div class="table-info">
+                <p id="tableStats">Cargando datos...</p>
+            </div>
+            <div class="search-bar small centered">
+                <i class="fas fa-search"></i>
+                <input type="text" id="filterInput" placeholder="Búsqueda rápida en tabla...">
+            </div>
+            <div class="table-actions">
+                <!-- Botón Filtros Independientes -->
+                <button id="toggleAdvFiltersBtn" class="btn-secondary" title="Filtros Independientes">
+                    <i class="fas fa-filter" style="color: var(--purple-600);"></i> Filtros (<span id="activeFiltersBadge">0</span>)
+                </button>
+                <!-- Botón Mover Columnas Libremente -->
+                <button id="reorderColsBtn" class="btn-secondary" title="Mover y reordenar columnas">
+                    <i class="fas fa-arrows-alt-h" style="color: var(--purple-600);"></i> Mover Columnas
+                </button>
+                <div class="view-toggles">
+                    <button id="tableViewBtn" class="btn-icon active" title="Vista Tabla"><i class="fas fa-table"></i></button>
+                    <button id="cardViewBtn" class="btn-icon" title="Vista Tarjetas"><i class="fas fa-th-large"></i></button>
+                </div>
+                <button id="optionsBtn" class="btn-icon" title="Opciones" style="background: var(--neutral-100);">
+                    <i class="fas fa-sliders-h"></i>
+                </button>
+                <button id="downloadBtn" class="btn-secondary" title="Descargar archivo XML actualizado">
+                    <i class="fas fa-download" style="color: var(--purple-600);"></i> Descargar XML
+                </button>
+                <button id="saveBtn" class="btn-success hidden">
+                    <i class="fas fa-save"></i> Guardar Cambios
+                </button>
+            </div>
+        </header>
+
+        <!-- Panel de Filtros Independientes (Requirement 6) -->
+        <div id="advFiltersPanel" class="adv-filters-panel hidden">
+            <div class="adv-filters-header">
+                <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+                    <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--purple-700); margin: 0; display: flex; align-items: center; gap: 0.4rem;">
+                        <i class="fas fa-filter"></i> Filtros Independientes Avanzados
+                    </h4>
+                    <div style="display: flex; align-items: center; gap: 0.4rem; background: var(--purple-50); padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; border: 1px solid var(--purple-200);">
+                        <label style="margin: 0; font-weight: 600; color: var(--purple-700);">Lógica:</label>
+                        <select id="filterLogicSelect" style="border: none; background: transparent; font-size: 0.75rem; font-weight: 700; color: var(--purple-700); cursor: pointer; outline: none;">
+                            <option value="AND">Cumplir TODAS las reglas (AND)</option>
+                            <option value="OR">Cumplir CUALQUIER regla (OR)</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <button id="addFilterConditionBtn" class="btn-primary" style="padding: 0.35rem 0.75rem; font-size: 0.75rem; background: var(--purple-600);">
+                        <i class="fas fa-plus"></i> Añadir Filtro
+                    </button>
+                    <button id="clearAdvFiltersBtn" class="btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.75rem;">
+                        <i class="fas fa-eraser"></i> Limpiar
+                    </button>
+                    <button id="closeAdvFiltersBtn" class="btn-icon" style="width: 28px; height: 28px;" title="Cerrar panel"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+
+            <!-- Listado de condiciones configuradas -->
+            <div id="filterConditionsContainer" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <!-- Dinámico -->
+            </div>
+
+            <!-- Chips de filtros activos -->
+            <div id="activeFilterChips" class="filter-chips-list"></div>
+        </div>
+
+        <div id="adminToolbar" class="admin-toolbar hidden">
+            <button id="addRowBtn" class="btn-secondary"><i class="fas fa-plus"></i> Añadir Fila</button>
+            <button id="addColBtn" class="btn-secondary"><i class="fas fa-columns"></i> Añadir Columna</button>
+        </div>
+
+        <div class="table-wrapper shadow">
+            <table id="xmlTable">
+                <thead>
+                    <tr id="tableHeaders"></tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Modal para Mover Columnas Libremente (Requirement 3) -->
+    <div id="colReorderModal" class="modal hidden">
+        <div class="modal-content" style="max-width: 520px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-arrows-alt-h" style="color: var(--purple-600); margin-right: 0.5rem;"></i> Organizar Orden de Columnas</h3>
+                <button id="closeColReorderModal" class="btn-icon"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 0.8rem; color: var(--neutral-500); margin-bottom: 1rem;">
+                    Reordena las columnas usando las flechas o arrastrándolas. El cambio se reflejará inmediatamente en la tabla y en las tarjetas.
+                </p>
+                <div id="colReorderList" style="display: flex; flex-direction: column; gap: 0.5rem; max-height: 380px; overflow-y: auto; padding: 0.25rem;">
+                    <!-- Generado dinámicamente -->
+                </div>
+            </div>
+            <div class="modal-footer" style="display: flex; justify-content: space-between;">
+                <button id="resetColOrderBtn" class="btn-secondary" style="font-size: 0.8rem;">
+                    <i class="fas fa-undo"></i> Orden Alfabético
+                </button>
+                <button id="applyColOrderBtn" class="btn-success" style="font-size: 0.8rem;">
+                    <i class="fas fa-check"></i> Aplicar Orden
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Opciones Predeterminadas -->
+    <div id="optionsModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-sliders-h" style="color: var(--purple-600); margin-right: 0.5rem;"></i> Opciones de Visualización</h3>
+                <button id="closeOptionsModal" class="btn-icon"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label><span style="color: var(--red-500);">*</span> Campo Título (Vista Tarjeta)</label>
+                    <select id="titleKeySelect" class="form-group" required style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid var(--neutral-300);">
+                        <option value="">Selecciona una columna...</option>
+                    </select>
+                    <p style="font-size: 0.65rem; color: var(--neutral-400); margin-top: 0.25rem;">
+                        Este campo se mostrará como título destacado en las tarjetas.
+                    </p>
+                </div>
+                <div class="form-group">
+                    <label>Vista Predeterminada</label>
+                    <select id="defaultViewSelect" class="form-group" style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid var(--neutral-300);">
+                        <option value="table">Tabla Clásica</option>
+                        <option value="cards">Tarjetas Modernas</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Ajuste de Imagen Predeterminado</label>
+                    <select id="defaultFitSelect" class="form-group" style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid var(--neutral-300);">
+                        <option value="contain">Ver toda la imagen (Contener)</option>
+                        <option value="cover">Llenar el espacio (Recortar)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Posición de Imagen Predeterminada</label>
+                    <select id="defaultPosSelect" class="form-group" style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid var(--neutral-300);">
+                        <option value="center">Centro</option>
+                        <option value="top">Arriba</option>
+                        <option value="bottom">Abajo</option>
+                        <option value="left">Izquierda</option>
+                        <option value="right">Derecha</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Densidad de la Tabla</label>
+                    <select id="tableDensitySelect" class="form-group" style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid var(--neutral-300);">
+                        <option value="compact">Compacta (Más filas en pantalla)</option>
+                        <option value="normal">Estándar</option>
+                        <option value="spacious">Espaciosa (Mayor tamaño y márgenes)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Mostrar Numeración de Filas (#)</label>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem;">
+                        <input type="checkbox" id="showRowNumbersToggle" checked style="width: 18px; height: 18px;">
+                        <span style="font-size: 0.8rem; color: var(--neutral-700);">Mostrar columna fija con el número correlativo (1, 2, 3...)</span>
+                    </div>
+                </div>
+
+                <hr style="margin: 1.5rem 0; border: 0; border-top: 1px solid var(--neutral-200);">
+                <div class="form-group">
+                    <label style="display: flex; justify-content: space-between; align-items: center;">
+                        <span><i class="fas fa-link" style="color: var(--purple-600);"></i> Uniones Independientes (Relaciones)</span>
+                        <a href="config.html" class="btn-secondary" style="font-size: 0.7rem; padding: 0.25rem 0.5rem; text-decoration: none;">
+                            <i class="fas fa-cog"></i> Gestionar en Configuración
+                        </a>
+                    </label>
+                    <div id="relationsList" style="margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                        <!-- Relaciones cargadas dinámicamente -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveOptionsBtn" class="btn-success">Guardar Preferencias</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Configurar Columna -->
+    <div id="colConfigModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-cog" style="color: var(--purple-600); margin-right: 0.5rem;"></i> Configurar Campo</h3>
+                <button id="closeColModal" class="btn-icon"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Tipo de Campo</label>
+                    <select id="colTypeSelect" class="form-group" style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid var(--neutral-300);">
+                        <option value="text">Texto</option>
+                        <option value="image">Imagen (Nombre de archivo o URL)</option>
+                        <option value="link">Enlace Web</option>
+                        <option value="description">Descripción / Texto Largo</option>
+                        <option value="youtube">YouTube (Vídeo)</option>
+                        <option value="select">Desplegable (Opciones fijas)</option>
+                    </select>
+                </div>
+                <div id="selectOptionsGroup" class="form-group hidden">
+                    <label>Opciones (una por línea)</label>
+                    <textarea id="colOptionsText" style="width: 100%; height: 100px; padding: 0.5rem; border-radius: 6px; border: 1px solid var(--neutral-300);" placeholder="Opción A&#10;Opción B"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveColConfigBtn" class="btn-success">Aplicar Cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Información Vinculada -->
+    <div id="infoModal" class="modal hidden">
+        <div class="modal-content" style="max-width: 1000px; width: 95%;">
+            <div class="modal-header">
+                <h3><i class="fas fa-info-circle" style="color: var(--purple-600); margin-right: 0.5rem;"></i> Detalle Vinculado Relacional</h3>
+                <button id="closeInfoModal" class="btn-icon"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="infoModalBody" class="modal-body">
+                <!-- Se llenará dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="lightboxModal" class="lightbox-modal hidden">
+        <span id="closeLightbox" class="close-lightbox">&times;</span>
+        <img class="lightbox-content" id="lightboxImg" alt="Vista previa">
+    </div>
+
+    <script src="js/table.js"></script>
+</body>
+</html>

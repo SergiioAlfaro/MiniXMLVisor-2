@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniXMLVisor - Configuración</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html" class="back-link" title="Volver al panel"><i class="fas fa-arrow-left"></i></a>
+                <div class="logo-box" style="background: var(--purple-600);">XML</div>
+                <h1>MiniXMLVisor - Configuración</h1>
+            </div>
+            <div class="nav-actions">
+                <a href="https://github.com/SergiioAlfaro" target="_blank" rel="noopener noreferrer" style="color: var(--black); font-size: 1.2rem; margin-right: 1rem;"><i class="fab fa-github"></i></a>
+                <a href="https://www.youtube.com/@Sergiio_66" target="_blank" rel="noopener noreferrer" style="color: #ff0000; font-size: 1.2rem; margin-right: 1rem;"><i class="fab fa-youtube"></i></a>
+                <div style="display: flex; align-items: center; gap: 0.5rem;" title="Perfil activo">
+                    <span id="navUserName" class="nav-user-label"></span>
+                    <div id="navAvatarContainer" class="nav-avatar-inner">
+                        <i class="fas fa-user" id="navAvatarIcon"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container" style="max-width: 1000px;">
+        <header class="dashboard-header" style="margin-bottom: 1.5rem;">
+            <div>
+                <h2 style="color: var(--purple-700);"><i class="fas fa-sliders-h"></i> Panel de Configuración</h2>
+                <p>Personaliza las relaciones entre archivos XML, visualización, imágenes y tus datos de usuario.</p>
+            </div>
+            <div class="header-buttons">
+                <button id="saveAllConfigBtn" class="btn-primary" style="background: var(--purple-600);">
+                    <i class="fas fa-save"></i> Guardar Ajustes
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="config-nav">
+            <button class="tab-btn active" data-tab="tab-relaciones">
+                <i class="fas fa-link"></i> Relaciones XML
+            </button>
+            <button class="tab-btn" data-tab="tab-visualizacion">
+                <i class="fas fa-eye"></i> Visualización
+            </button>
+            <button class="tab-btn" data-tab="tab-imagenes">
+                <i class="fas fa-images"></i> Directorio de Imágenes
+            </button>
+            <button class="tab-btn" data-tab="tab-usuario">
+                <i class="fas fa-user-circle"></i> Perfil & Preferencias
+            </button>
+        </nav>
+
+        <!-- Pestaña 1: Relaciones XML -->
+        <section id="tab-relaciones" class="tab-pane active">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; border-bottom: 1px solid var(--neutral-200); padding-bottom: 0.75rem;">
+                <div>
+                    <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--black);">
+                        <i class="fas fa-link" style="color: var(--purple-600); margin-right: 0.5rem;"></i>Uniones Relacionales entre Documentos XML
+                    </h3>
+                    <p style="font-size: 0.8rem; color: var(--neutral-500); margin-top: 0.25rem;">
+                        Conecta registros entre distintos archivos (ej: vincular el título de <code>Videojuegos.xml</code> con otro documento para enriquecer detalles y campos).
+                    </p>
+                </div>
+                <button id="showAddRelationBtn" class="btn-secondary" style="background: var(--purple-50); color: var(--purple-700);">
+                    <i class="fas fa-plus"></i> Nueva Relación
+                </button>
+            </div>
+
+            <!-- Formulario para Añadir Relación -->
+            <div id="addRelationBox" class="hidden" style="background: var(--purple-50); border: 1px solid var(--purple-200); padding: 1.25rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                <h4 style="font-size: 0.9rem; font-weight: 700; color: var(--purple-700); margin-bottom: 0.75rem;">
+                    Configurar Nueva Relación
+                </h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label style="font-size: 0.75rem;">Archivo XML Objetivo (Destino):</label>
+                        <input type="text" id="targetXmlInput" placeholder="ej. Detalles.xml" style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 1px solid var(--neutral-300);">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label style="font-size: 0.75rem;">Campo Local (Origen):</label>
+                        <input type="text" id="localKeyInput" placeholder="ej. titulo o id" style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 1px solid var(--neutral-300);">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label style="font-size: 0.75rem;">Campo Remoto (Destino):</label>
+                        <input type="text" id="remoteKeyInput" placeholder="ej. titulo o id" style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 1px solid var(--neutral-300);">
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label style="font-size: 0.75rem;">Descripción o Nota (Opcional):</label>
+                    <input type="text" id="descRelInput" placeholder="ej. Vincular información complementaria" style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 1px solid var(--neutral-300);">
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+                    <button id="cancelAddRelationBtn" class="btn-secondary" style="font-size: 0.8rem;">Cancelar</button>
+                    <button id="confirmAddRelationBtn" class="btn-primary" style="background: var(--purple-600); font-size: 0.8rem;">Añadir Relación</button>
+                </div>
+            </div>
+
+            <!-- Listado de Relaciones -->
+            <div id="relationsContainer" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                <!-- Cargado dinámicamente -->
+            </div>
+        </section>
+
+        <!-- Pestaña 2: Visualización -->
+        <section id="tab-visualizacion" class="tab-pane">
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--black); margin-bottom: 0.5rem;">
+                <i class="fas fa-eye" style="color: var(--purple-600); margin-right: 0.5rem;"></i>Preferencias de Visualización
+            </h3>
+            <p style="font-size: 0.8rem; color: var(--neutral-500); margin-bottom: 1.5rem;">
+                Ajusta el modo de visualización de tablas, tarjetas, numeración y ajuste de imágenes.
+            </p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;">
+                <div class="form-group">
+                    <label>Vista Predeterminada:</label>
+                    <select id="configDefaultView" style="width: 100%; padding: 0.65rem; border-radius: 8px; border: 1px solid var(--neutral-300);">
+                        <option value="table">Tabla Clásica</option>
+                        <option value="cards">Tarjetas Modernas</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Campo Título para Tarjetas:</label>
+                    <input type="text" id="configTitleKey" placeholder="ej: titulo o nombre" style="width: 100%; padding: 0.65rem; border-radius: 8px; border: 1px solid var(--neutral-300);">
+                </div>
+
+                <div class="form-group">
+                    <label>Ajuste de Imagen Predeterminado:</label>
+                    <select id="configDefaultFit" style="width: 100%; padding: 0.65rem; border-radius: 8px; border: 1px solid var(--neutral-300);">
+                        <option value="contain">Contener (Ver toda la imagen sin recortar)</option>
+                        <option value="cover">Llenar / Recortar (Llenar todo el espacio)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Enfoque / Posición de la Imagen:</label>
+                    <select id="configDefaultPos" style="width: 100%; padding: 0.65rem; border-radius: 8px; border: 1px solid var(--neutral-300);">
+                        <option value="center">Centro</option>
+                        <option value="top">Arriba</option>
+                        <option value="bottom">Abajo</option>
+                        <option value="left">Izquierda</option>
+                        <option value="right">Derecha</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Densidad de la Tabla:</label>
+                    <select id="configTableDensity" style="width: 100%; padding: 0.65rem; border-radius: 8px; border: 1px solid var(--neutral-300);">
+                        <option value="compact">Compacta</option>
+                        <option value="normal" selected>Estándar</option>
+                        <option value="spacious">Espaciosa</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Columna de Numeración (#):</label>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem;">
+                        <input type="checkbox" id="configShowRowNumbers" checked style="width: 18px; height: 18px;">
+                        <span style="font-size: 0.85rem; color: var(--neutral-700);">Mostrar columna fija con el número de fila (1, 2, 3...)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pestaña 3: Directorio de Imágenes -->
+        <section id="tab-imagenes" class="tab-pane">
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--black); margin-bottom: 0.5rem;">
+                <i class="fas fa-images" style="color: var(--purple-600); margin-right: 0.5rem;"></i>Directorio Exclusivo para Imágenes
+            </h3>
+            <p style="font-size: 0.8rem; color: var(--neutral-500); margin-bottom: 1.5rem;">
+                Configura el nombre de la carpeta para las imágenes. Al escribir solo el nombre de un archivo (ej: <code>Spider-Man.jpg</code>) en cualquier registro, se cargará automáticamente.
+            </p>
+
+            <div style="background: var(--neutral-50); border: 1px solid var(--neutral-200); border-radius: 12px; padding: 1.25rem; margin-bottom: 1.5rem;">
+                <label style="font-weight: 600; font-size: 0.85rem; display: block; margin-bottom: 0.5rem;">
+                    Nombre de la Subcarpeta de Imágenes:
+                </label>
+                <div style="display: flex; gap: 0.5rem; max-width: 400px;">
+                    <input type="text" id="configImagesDir" value="imagenes" placeholder="ej: imagenes" style="flex: 1; padding: 0.65rem; border-radius: 8px; border: 1px solid var(--neutral-300); font-family: monospace;">
+                </div>
+                <p style="font-size: 0.75rem; color: var(--neutral-400); margin-top: 0.5rem;">
+                    Ruta relativa por defecto: <code>/imagenes/</code>
+                </p>
+            </div>
+
+            <!-- Subida y Catálogo de Imágenes -->
+            <div style="margin-bottom: 1rem;">
+                <label style="font-weight: 600; font-size: 0.85rem; display: block; margin-bottom: 0.5rem;">
+                    Subir Imágenes al Catálogo Local:
+                </label>
+                <div id="imageDropZone" style="border: 2px dashed var(--purple-200); background: var(--purple-50); border-radius: 12px; padding: 2rem; text-align: center; cursor: pointer;">
+                    <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; color: var(--purple-600); margin-bottom: 0.5rem;"></i>
+                    <p style="font-size: 0.85rem; font-weight: 600; color: var(--neutral-700);">Haz clic o arrastra fotos aquí</p>
+                    <p style="font-size: 0.75rem; color: var(--neutral-400); margin-top: 0.25rem;">Se guardarán con su nombre exacto de archivo</p>
+                    <input type="file" id="imageFileInput" multiple accept="image/*" style="display: none;">
+                </div>
+            </div>
+
+            <h4 style="font-size: 0.85rem; font-weight: 700; color: var(--neutral-700); margin-bottom: 0.5rem;">
+                Imágenes Disponibles en el Catálogo:
+            </h4>
+            <div id="storedImagesGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.75rem;">
+                <!-- Dinámico -->
+            </div>
+        </section>
+
+        <!-- Pestaña 4: Perfil & Preferencias del Usuario -->
+        <section id="tab-usuario" class="tab-pane">
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--black); margin-bottom: 0.5rem;">
+                <i class="fas fa-user-circle" style="color: var(--purple-600); margin-right: 0.5rem;"></i>Foto de Perfil & Preferencias del Usuario
+            </h3>
+            <p style="font-size: 0.8rem; color: var(--neutral-500); margin-bottom: 1.5rem;">
+                Personaliza tu foto de perfil o icono de usuario y configura las opciones del sistema.
+            </p>
+
+            <!-- Sección Foto de Perfil -->
+            <div style="background: linear-gradient(to right, var(--purple-50), #faf5ff); border: 1px solid var(--purple-200); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center;">
+                <div style="position: relative;">
+                    <div id="profileAvatarBig" class="nav-avatar-inner" style="width: 80px; height: 80px; font-size: 2rem;">
+                        <i class="fas fa-user" id="profileBigIcon"></i>
+                    </div>
+                </div>
+
+                <div style="flex: 1; min-width: 240px;">
+                    <div class="form-group" style="margin-bottom: 0.75rem;">
+                        <label style="font-size: 0.8rem;">Nombre o Alias de Usuario:</label>
+                        <input type="text" id="configUserName" placeholder="Tu nombre..." style="width: 100%; max-width: 320px; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--neutral-300); font-weight: 600;">
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <label class="btn-primary" style="background: var(--purple-600); font-size: 0.75rem; cursor: pointer; padding: 0.4rem 0.8rem;">
+                            <i class="fas fa-camera"></i> Subir Foto de Perfil
+                            <input type="file" id="avatarFileInput" accept="image/*" style="display: none;">
+                        </label>
+                        <button type="button" id="removeAvatarPhotoBtn" class="btn-secondary" style="font-size: 0.75rem; padding: 0.4rem 0.8rem;">
+                            <i class="fas fa-trash"></i> Quitar Foto
+                        </button>
+                    </div>
+                </div>
+
+                <div style="width: 100%; border-top: 1px solid var(--purple-200); padding-top: 1rem;">
+                    <label style="font-size: 0.75rem; font-weight: 700; color: var(--purple-700); margin-bottom: 0.5rem; display: block;">
+                        O elige un icono de perfil:
+                    </label>
+                    <div class="avatar-icons-grid">
+                        <button type="button" class="avatar-icon-choice active" data-icon="fa-user"><i class="fas fa-user"></i></button>
+                        <button type="button" class="avatar-icon-choice" data-icon="fa-film"><i class="fas fa-film"></i></button>
+                        <button type="button" class="avatar-icon-choice" data-icon="fa-video"><i class="fas fa-video"></i></button>
+                        <button type="button" class="avatar-icon-choice" data-icon="fa-star"><i class="fas fa-star"></i></button>
+                        <button type="button" class="avatar-icon-choice" data-icon="fa-smile"><i class="fas fa-smile"></i></button>
+                        <button type="button" class="avatar-icon-choice" data-icon="fa-crown"><i class="fas fa-crown"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preferencias Generales -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                <div class="form-group">
+                    <label>Modo Inicial al Abrir:</label>
+                    <select id="configDefaultAdmin" style="width: 100%; padding: 0.65rem; border-radius: 8px; border: 1px solid var(--neutral-300);">
+                        <option value="false">Modo Visualización</option>
+                        <option value="true">Modo Administrador</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Confirmaciones de Borrado:</label>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem;">
+                        <input type="checkbox" id="configConfirmDelete" checked style="width: 18px; height: 18px;">
+                        <span style="font-size: 0.85rem; color: var(--neutral-700);">Preguntar confirmación al borrar filas o columnas</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copia de Seguridad -->
+            <div style="border-top: 1px solid var(--neutral-200); padding-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+                <button id="exportConfigBtn" class="btn-secondary" style="font-size: 0.8rem;">
+                    <i class="fas fa-download"></i> Exportar Configuración (.json)
+                </button>
+                <label class="btn-secondary" style="font-size: 0.8rem; cursor: pointer;">
+                    <i class="fas fa-upload"></i> Importar Configuración (.json)
+                    <input type="file" id="importConfigFile" accept=".json" style="display: none;">
+                </label>
+                <button id="resetFactoryBtn" class="btn-secondary" style="font-size: 0.8rem; color: var(--red-500); margin-left: auto;">
+                    <i class="fas fa-undo"></i> Restablecer Ajustes
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/config.js"></script>
+</body>
+</html>
